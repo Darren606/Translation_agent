@@ -1,0 +1,18 @@
+translation-agent  | ✅ 数据库 translation_agent 初始化成功（表已创建/存在）
+translation-agent  | INFO:     Started server process [1]
+translation-agent  | INFO:     Waiting for application startup.
+translation-agent  | 2025-12-18 10:16:39,220 - __main__ - INFO - 启动自动文件翻译监控服务
+translation-agent  | INFO:     Application startup complete.
+translation-agent  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+translation-agent  | INFO:     172.18.0.1:40720 - "GET /docs HTTP/1.1" 200 OK
+translation-agent  | /usr/local/lib/python3.13/site-packages/fastapi/openapi/utils.py:252: UserWarning: Duplicate Operation ID download_file_api_download__filename__get for function download_file at /app/main.py
+translation-agent  |   warnings.warn(message, stacklevel=1)
+translation-agent  | INFO:     172.18.0.1:40720 - "GET /openapi.json HTTP/1.1" 200 OK
+translation-agent  | 2025-12-18 10:18:15,557 - __main__ - INFO - API文本翻译请求：用户ID=anonymous, 源语言=en
+translation-agent  | 2025-12-18 10:18:15,559 - tool.openai_translation - INFO - 开始翻译：源语言=en，目标语言=zh，内容=Hello World
+translation-agent  | 2025-12-18 10:18:17,211 - tool.openai_translation - INFO - 翻译成功：结果长度=5
+translation-agent  | INFO:     172.18.0.1:43632 - "POST /api/translate/text HTTP/1.1" 200 OK
+translation-agent  | 2025-12-18 10:19:02,704 - __main__ - INFO - API文本翻译请求：用户ID=anonymous, 源语言=ko
+translation-agent  | 2025-12-18 10:19:02,705 - tool.openai_translation - INFO - 开始翻译：源语言=ko，目标语言=en，内容=姓名：小刘
+translation-agent  | 2025-12-18 10:19:03,762 - tool.openai_translation - INFO - 翻译成功：结果长度=13                             
+translation-agent  | INFO:     172.18.0.1:59486 - "POST /api/translate/text HTTP/1.1" 200 OK

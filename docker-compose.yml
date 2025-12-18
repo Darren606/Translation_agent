@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # MySQL容器（名字不变，还是translation-mysql）
+  translation-mysql:
+    image: mysql:8.0.44
+    container_name: translation-mysql
+    restart: always
+    environment:
+      # 你的MySQL密码
+      MYSQL_ROOT_PASSWORD: C007_cxj
+      MYSQL_DATABASE: translation_agent
+    ports:
+      # 解决3306端口被占用：主机3307映射到容器3306
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  # Python应用容器
+  translation-agent:
+    build: .
+    container_name: translation-agent
+    restart: no
+    depends_on:
+      - translation-mysql
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: translation-mysql
+      DB_USER: root
+      DB_PASSWORD: C007_cxj
+      DB_NAME: translation_agent
+    # ========== 唯一修改：替换为Python重试逻辑，不再依赖mysql命令 ==========
+   
+ 
+    command: |
+      bash -c '
+      while ! nc -z translation-mysql 3306; do
+        echo "等待 MySQL 启动..."
+        sleep 2
+      done
+      echo "MySQL 已就绪，启动应用..."
+      python main.py api
+      '
+    # ========== 修改结束 ==========
+    volumes:
+      - .:/app
+
+volumes:
+  mysql-data:
